@@ -8,7 +8,7 @@ NeuroWeave needs **Python 3.11 or newer**. The engine runs on the CPU and needs 
 `engine/uv.lock`:
 
 ```bash
-git clone <repository-url> neuroweave
+git clone https://github.com/khalilbnd/neuroweave.git
 cd neuroweave/engine
 uv sync                 # creates engine/.venv with the engine and dev tools
 uv run pytest           # verify the installation

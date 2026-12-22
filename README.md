@@ -2,7 +2,7 @@
 
 **A from-scratch NumPy neural network engine for research on adaptive sparse connectivity.**
 
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-informational)](.github/workflows/ci.yml)
+[![CI](https://github.com/khalilbnd/neuroweave/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khalilbnd/neuroweave/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-pre--alpha-orange)
