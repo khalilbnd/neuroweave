@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a new engine capability or tooling improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Include the mathematical definition for any new operation.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: How would it be verified?
+      description: Analytical test cases, gradient checks, or reference values.

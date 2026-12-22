@@ -1,0 +1,75 @@
+# Architecture
+
+## Repository layout
+
+```
+engine/            Python package (NumPy-only core), tests, benchmarks
+  neuroweave/
+    tensor/        Parameter, dtypes, seeded RNGs, input validation
+    autograd/      finite-difference gradient checking (manual backprop lives in layers)
+    layers/        Layer contract, Dense, Sequential, initializers
+    activations/   stable functional forms + activation layers
+    losses/        MSE, cross-entropy
+    optimizers/    SGD
+    training/      fit / evaluate loops, splitting, batching, standardization
+    metrics/       accuracy, confusion matrix
+    serialization/ pickle-free .npz state files
+    topology/      (Phase 2, empty) masks, pruning, regrowth
+    algorithms/    (Phases 2-3, empty) SET, RigL, ALCB
+studio/            TypeScript Research Studio (Phase 5; tooling only)
+experiments/       experiment configurations and drivers (Phase 4)
+research/          literature review, hypotheses, methodology, results, papers
+examples/          runnable examples (Digits MLP)
+docs/              this documentation (MkDocs)
+scripts/           developer scripts
+```
+
+The engine has **no dependency on the studio**. The studio will reach the engine only
+through a documented local HTTP/WebSocket API (planned). That API will live in a separate
+optional module, so importing `neuroweave` never pulls in a web framework.
+
+## Core contracts
+
+### `Parameter`
+A `Parameter` holds a `value` array and a `grad` array of the same shape. Both are updated
+**in place**, so references held by optimizers (and, later, connectivity masks) never go
+stale.
+
+### `Layer`
+```text
+forward(x)          -> y        caches what backward needs
+backward(dL/dy)     -> dL/dx    writes dL/dθ into each Parameter.grad (overwrite)
+parameters()        -> [Parameter]
+```
+Gradients are **overwritten, not accumulated**. That removes a whole class of stale-gradient
+bugs, at the cost of forbidding weight sharing inside a model: `Sequential` rejects
+duplicate layer instances. If weight sharing becomes necessary, accumulation semantics will
+be added explicitly.
+
+### `Loss`
+```text
+forward(predictions, targets) -> float
+backward()                    -> dL/dpredictions
+```
+Every loss averages over the batch, so learning rates do not depend on batch size.
+
+### `Optimizer`
+`step()` reads `Parameter.grad` and updates `Parameter.value` in place.
+
+## Why manual backpropagation rather than a tape-based autograd?
+
+For Phase 1 each layer implements its own vector-Jacobian product. This keeps every
+derivative explicit, documented next to its formula, and individually gradient-checked.
+Sparse training (Phase 2) needs direct control over weight gradients anyway: RigL, for
+example, needs the gradient of *inactive* connections, which is \(X^\top G\) before
+masking. A general tape-based autograd remains possible later in `neuroweave.autograd` if a
+use case appears. It is deliberately not built speculatively.
+
+## Numerical conventions
+
+* Default dtype is `float64`. `float32` parameters are supported, but gradient checks
+  require `float64`.
+* Batches are row-major: the first axis indexes samples, and `Dense` computes \(XW + b\)
+  with \(W \in \mathbb{R}^{n_\text{in} \times n_\text{out}}\).
+* Every formula has exactly one implementation. For example, the softmax layer and the
+  cross-entropy loss share `activations.functional`.

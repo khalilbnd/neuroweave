@@ -1,0 +1,548 @@
+{
+  ".github/ISSUE_TEMPLATE/bug_report.yml": {
+    "mtime": 1797897246.8808434,
+    "seen": 1797897652.4714403,
+    "ast_hash": "6e8438e2516ea79e1f5fec1a783d3832",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+    "mtime": 1797897247.0242908,
+    "seen": 1797897652.4714468,
+    "ast_hash": "1d9f0e1a027f2e00a6885a5e38daff63",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/feature_request.yml": {
+    "mtime": 1797897246.9254844,
+    "seen": 1797897652.4714499,
+    "ast_hash": "8ba31ac8701724a0850eee99eaef9419",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/research_proposal.yml": {
+    "mtime": 1797897246.9727488,
+    "seen": 1797897652.4714513,
+    "ast_hash": "2404b4b23c0db4ceef1ba9ddd40d8810",
+    "semantic_hash": ""
+  },
+  ".github/dependabot.yml": {
+    "mtime": 1797897246.779328,
+    "seen": 1797897652.4714527,
+    "ast_hash": "02ed0847c67e3c9415d0bc2bb726f9ea",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1797897529.3553426,
+    "seen": 1797897652.471454,
+    "ast_hash": "9991c546148704b3ce20f9c47f06290c",
+    "semantic_hash": ""
+  },
+  "docs/javascripts/mathjax.js": {
+    "mtime": 1797897299.893953,
+    "seen": 1797897652.4714556,
+    "ast_hash": "f1fc048a9e608cba30a874b83f416678",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/__init__.py": {
+    "mtime": 1797896724.031098,
+    "seen": 1797897652.4714565,
+    "ast_hash": "f0e05f0197ba73d4ce94a2776504b769",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/activations/__init__.py": {
+    "mtime": 1797896794.2507114,
+    "seen": 1797897652.4714575,
+    "ast_hash": "9133c93f7329b0a78ca93ad6c3e1a45a",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/activations/functional.py": {
+    "mtime": 1797896794.1562605,
+    "seen": 1797897652.471459,
+    "ast_hash": "0bb0664e19aa74701198891bb0715d98",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/activations/layers.py": {
+    "mtime": 1797896805.6599343,
+    "seen": 1797897652.4714599,
+    "ast_hash": "71c780903c1b5df34b890716555bcaff",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/algorithms/__init__.py": {
+    "mtime": 1797896928.4638462,
+    "seen": 1797897652.471461,
+    "ast_hash": "5f1a6acd82ab1626c93cd9a25fa2321b",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/autograd/__init__.py": {
+    "mtime": 1797896884.952476,
+    "seen": 1797897652.4714625,
+    "ast_hash": "de2841332f9d3118b8445c307f8f1030",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/autograd/gradcheck.py": {
+    "mtime": 1797897122.2066474,
+    "seen": 1797897652.4714637,
+    "ast_hash": "d2b4006676f70dae2a3e8ac36c0f0aea",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/layers/__init__.py": {
+    "mtime": 1797896794.1077178,
+    "seen": 1797897652.4714646,
+    "ast_hash": "ea21e270eb4c9cfa5955e6fb11a42bc6",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/layers/base.py": {
+    "mtime": 1797896815.3192053,
+    "seen": 1797897652.4714658,
+    "ast_hash": "af402d84b05d7300f0bf7a025c874b02",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/layers/dense.py": {
+    "mtime": 1797896759.2511475,
+    "seen": 1797897652.471467,
+    "ast_hash": "35a4f1f35df43289c43b3c4eea2ea047",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/layers/initializers.py": {
+    "mtime": 1797896759.1091304,
+    "seen": 1797897652.4714682,
+    "ast_hash": "f528050cc43bc0f115909f981e5165fe",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/layers/sequential.py": {
+    "mtime": 1797896794.054346,
+    "seen": 1797897652.4714694,
+    "ast_hash": "8a19cf7f4712834e161e78b7034cf102",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/losses/__init__.py": {
+    "mtime": 1797896847.0303848,
+    "seen": 1797897652.4714706,
+    "ast_hash": "8c0efa9fecbec4e18186bce18b9271a0",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/losses/base.py": {
+    "mtime": 1797896805.7336757,
+    "seen": 1797897652.4714718,
+    "ast_hash": "26a3c2e6b7951ae30d5db943e3e7e8f1",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/losses/cross_entropy.py": {
+    "mtime": 1797897122.2202375,
+    "seen": 1797897652.471473,
+    "ast_hash": "6cb35f2f9ac17906da9adf2ae47a9b91",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/losses/mse.py": {
+    "mtime": 1797896815.3214266,
+    "seen": 1797897652.4714746,
+    "ast_hash": "5875b9e43e5c5a4049681f935070338a",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/metrics/__init__.py": {
+    "mtime": 1797896885.0524306,
+    "seen": 1797897652.471476,
+    "ast_hash": "c612200ddaa055acfd8915144b5e0b96",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/metrics/classification.py": {
+    "mtime": 1797897110.1877146,
+    "seen": 1797897652.471477,
+    "ast_hash": "d0154788e18b3b8f42cafa08c68ff673",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/optimizers/__init__.py": {
+    "mtime": 1797896847.2276266,
+    "seen": 1797897652.471478,
+    "ast_hash": "11a66e6ece51bf2edeccbc1081929b5d",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/optimizers/base.py": {
+    "mtime": 1797896847.0957782,
+    "seen": 1797897652.4714792,
+    "ast_hash": "013c8f40b465cfd80ec21779f3027b5a",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/optimizers/sgd.py": {
+    "mtime": 1797896847.163931,
+    "seen": 1797897652.4714806,
+    "ast_hash": "a6c34a13dc83f7c621f07ad6da34dc82",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/serialization/__init__.py": {
+    "mtime": 1797896928.129228,
+    "seen": 1797897652.4714818,
+    "ast_hash": "bb466d84e7b36e1dfa4d073817e39026",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/serialization/state.py": {
+    "mtime": 1797896927.9965901,
+    "seen": 1797897652.471483,
+    "ast_hash": "b8c24d58afa2a0e13d7df1009e1a20a7",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/tensor/__init__.py": {
+    "mtime": 1797896724.1399968,
+    "seen": 1797897652.4714844,
+    "ast_hash": "3d2cdeaa08e68dba35532964b6cb3588",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/tensor/parameter.py": {
+    "mtime": 1797896724.3956952,
+    "seen": 1797897652.4714854,
+    "ast_hash": "acd717db4a4159a4aed493ed7c068d91",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/tensor/random.py": {
+    "mtime": 1797896724.2788594,
+    "seen": 1797897652.4714868,
+    "ast_hash": "dc064d7848c9f5edd6625c4d724cdf82",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/tensor/types.py": {
+    "mtime": 1797896724.2023172,
+    "seen": 1797897652.4714878,
+    "ast_hash": "37a9f5c01c886ec4eabfe39ca9b2650b",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/tensor/validation.py": {
+    "mtime": 1797897110.1877146,
+    "seen": 1797897652.4714892,
+    "ast_hash": "a000b5992d7066c11b2c9dc34ce58d5f",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/topology/__init__.py": {
+    "mtime": 1797896928.333567,
+    "seen": 1797897652.4714906,
+    "ast_hash": "fa4f47083aa1b4717698a0dbc77f3ad3",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/training/__init__.py": {
+    "mtime": 1797896927.8463218,
+    "seen": 1797897652.4714916,
+    "ast_hash": "a55f386ec91f77027dc3c84aede0109c",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/training/data.py": {
+    "mtime": 1797897110.1887145,
+    "seen": 1797897652.4714928,
+    "ast_hash": "7eabab95e004cf23bc0067a1a618f731",
+    "semantic_hash": ""
+  },
+  "engine/neuroweave/training/trainer.py": {
+    "mtime": 1797897086.452415,
+    "seen": 1797897652.471494,
+    "ast_hash": "aea32c8a64c5c24f9ec5c75552c31e9d",
+    "semantic_hash": ""
+  },
+  "engine/pyproject.toml": {
+    "mtime": 1797897163.042998,
+    "seen": 1797897652.471495,
+    "ast_hash": "30dc7ef2425d681b62331fdc8cf4c645",
+    "semantic_hash": ""
+  },
+  "engine/tests/__init__.py": {
+    "mtime": 1797897010.386667,
+    "seen": 1797897652.471496,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "engine/tests/conftest.py": {
+    "mtime": 1797897010.386667,
+    "seen": 1797897652.4714973,
+    "ast_hash": "80d25293436ff2dc8ab7305a8d431440",
+    "semantic_hash": ""
+  },
+  "engine/tests/helpers.py": {
+    "mtime": 1797897075.6332853,
+    "seen": 1797897652.4714985,
+    "ast_hash": "14d23c3386fb889fc446eeb1ef24cba3",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_activations.py": {
+    "mtime": 1797897010.3886764,
+    "seen": 1797897652.4715009,
+    "ast_hash": "eca481f076badf8a0976572d7bede830",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_dense.py": {
+    "mtime": 1797897010.3886764,
+    "seen": 1797897652.471502,
+    "ast_hash": "9875ce09f198ab22fe14cc08da820b01",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_digits_example.py": {
+    "mtime": 1797897164.3073578,
+    "seen": 1797897652.471503,
+    "ast_hash": "a93d17babc26dbf6fdc6223d7753b23e",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_gradcheck.py": {
+    "mtime": 1797897086.4534154,
+    "seen": 1797897652.4715044,
+    "ast_hash": "6e2901d3392d3cb88ec167a558a0cbae",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_initializers.py": {
+    "mtime": 1797897010.389676,
+    "seen": 1797897652.4715054,
+    "ast_hash": "11789d82e78aa6b2b46f2c8d7a568050",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_losses.py": {
+    "mtime": 1797897086.452415,
+    "seen": 1797897652.4715066,
+    "ast_hash": "862a3dbcd2414da16aedec8782fe4d22",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_metrics.py": {
+    "mtime": 1797897122.2212381,
+    "seen": 1797897652.4715078,
+    "ast_hash": "a3f37a0647f4ecbecf60dacb7ca426c0",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_optimizers.py": {
+    "mtime": 1797897122.2222376,
+    "seen": 1797897652.4715087,
+    "ast_hash": "da64d5f2c9fdbed1d335715839e0cd69",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_sequential.py": {
+    "mtime": 1797897122.2202375,
+    "seen": 1797897652.47151,
+    "ast_hash": "579084cb6f810dcc50f52f03d8c90ebb",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_serialization.py": {
+    "mtime": 1797897131.9830213,
+    "seen": 1797897652.4715114,
+    "ast_hash": "2c41ee046891c2c1089154fa6802935a",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_tensor.py": {
+    "mtime": 1797897010.391676,
+    "seen": 1797897652.4715123,
+    "ast_hash": "14b167691c0a71473a3e7336c16fde4f",
+    "semantic_hash": ""
+  },
+  "engine/tests/test_training.py": {
+    "mtime": 1797897122.2392378,
+    "seen": 1797897652.4715133,
+    "ast_hash": "0540ee15e47fe96b1f320de5e71a2b12",
+    "semantic_hash": ""
+  },
+  "examples/digits_mlp.py": {
+    "mtime": 1797897164.3083577,
+    "seen": 1797897652.4715147,
+    "ast_hash": "27d7cac5c07567b92884720c7f1a176b",
+    "semantic_hash": ""
+  },
+  "mkdocs.yml": {
+    "mtime": 1797897299.8403242,
+    "seen": 1797897652.4715157,
+    "ast_hash": "fa37dc73e1bb71109019621f7c690d36",
+    "semantic_hash": ""
+  },
+  "scripts/check.sh": {
+    "mtime": 1797897500.6522884,
+    "seen": 1797897652.4715168,
+    "ast_hash": "f77dc1de81477a91e995e3dc60d3083e",
+    "semantic_hash": ""
+  },
+  "studio/package.json": {
+    "mtime": 1797897260.2342064,
+    "seen": 1797897652.471518,
+    "ast_hash": "6ac8cca8ed65518abcfe3fc22659de93",
+    "semantic_hash": ""
+  },
+  "studio/src/index.ts": {
+    "mtime": 1797897256.1887271,
+    "seen": 1797897652.471519,
+    "ast_hash": "0c5e962ba1f58267b7b92daeae45b81c",
+    "semantic_hash": ""
+  },
+  "studio/tsconfig.json": {
+    "mtime": 1797897256.1536617,
+    "seen": 1797897652.4715202,
+    "ast_hash": "e6fbc30b4f212d08db7b54b9f7994c45",
+    "semantic_hash": ""
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1797897246.8289723,
+    "seen": 1797897652.4715214,
+    "ast_hash": "d2c769ed66d3570d86f0cbbf79b4d966",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1797897500.1414819,
+    "seen": 1797897652.4715226,
+    "ast_hash": "30a2844eaf904943f273e54f7b88aea3",
+    "semantic_hash": ""
+  },
+  "CODE_OF_CONDUCT.md": {
+    "mtime": 1797897500.0324497,
+    "seen": 1797897652.4715238,
+    "ast_hash": "2aface0c640fbc9dc9e07a7b7fabf464",
+    "semantic_hash": ""
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1797897499.9837375,
+    "seen": 1797897652.471525,
+    "ast_hash": "65c3935d6a84d031cb71a5dddc8b345f",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797897499.888491,
+    "seen": 1797897652.471526,
+    "ast_hash": "15db3b4d99aac6c7e4e61c5963b04f97",
+    "semantic_hash": ""
+  },
+  "SECURITY.md": {
+    "mtime": 1797897500.087144,
+    "seen": 1797897652.471527,
+    "ast_hash": "13ecf6dcd06dfecbb3d05b9e4b52eb95",
+    "semantic_hash": ""
+  },
+  "docs/architecture.md": {
+    "mtime": 1797897300.0735934,
+    "seen": 1797897652.4715285,
+    "ast_hash": "ed19a2b5e21bbee4e86db8a82187cb24",
+    "semantic_hash": ""
+  },
+  "docs/index.md": {
+    "mtime": 1797897299.9361396,
+    "seen": 1797897652.4715297,
+    "ast_hash": "048eadc598c29dd94b5a540c19778e2d",
+    "semantic_hash": ""
+  },
+  "docs/installation.md": {
+    "mtime": 1797897299.9807239,
+    "seen": 1797897652.4715307,
+    "ast_hash": "58f902181225896a0f0029033819989f",
+    "semantic_hash": ""
+  },
+  "docs/math/activations.md": {
+    "mtime": 1797897382.6842062,
+    "seen": 1797897652.4715319,
+    "ast_hash": "b45968589c2e20a97406cf4630851f5a",
+    "semantic_hash": ""
+  },
+  "docs/math/backpropagation.md": {
+    "mtime": 1797897382.643137,
+    "seen": 1797897652.471533,
+    "ast_hash": "f784ed540db28354655045dfa1f8eaaa",
+    "semantic_hash": ""
+  },
+  "docs/math/forward-propagation.md": {
+    "mtime": 1797897382.6028214,
+    "seen": 1797897652.471534,
+    "ast_hash": "ac838ee984306267ab939a14df019de2",
+    "semantic_hash": ""
+  },
+  "docs/math/gradient-checking.md": {
+    "mtime": 1797897382.8409688,
+    "seen": 1797897652.4715354,
+    "ast_hash": "ca878bbfbc1375aaecd545fdbd872090",
+    "semantic_hash": ""
+  },
+  "docs/math/initialization.md": {
+    "mtime": 1797897382.763869,
+    "seen": 1797897652.4715366,
+    "ast_hash": "c2ee50f06b1629e3c88a009179afd040",
+    "semantic_hash": ""
+  },
+  "docs/math/losses.md": {
+    "mtime": 1797897382.72274,
+    "seen": 1797897652.4715376,
+    "ast_hash": "25368b74742e00339ebc0c23cc223881",
+    "semantic_hash": ""
+  },
+  "docs/math/optimization.md": {
+    "mtime": 1797897382.7999122,
+    "seen": 1797897652.471539,
+    "ast_hash": "233f4b71d4ee2e6a4d13989f70fb0f1d",
+    "semantic_hash": ""
+  },
+  "docs/quickstart.md": {
+    "mtime": 1797897300.028432,
+    "seen": 1797897652.47154,
+    "ast_hash": "a491f8b2d2739ef6cc4dcfdd68863bde",
+    "semantic_hash": ""
+  },
+  "docs/reproducibility.md": {
+    "mtime": 1797897382.8810318,
+    "seen": 1797897652.4715412,
+    "ast_hash": "ed2baeaf5d66c3850fbc7b8d030c7b3f",
+    "semantic_hash": ""
+  },
+  "docs/roadmap.md": {
+    "mtime": 1797897382.9225845,
+    "seen": 1797897652.4715426,
+    "ast_hash": "1eb45c4724da859144fbf7497882749e",
+    "semantic_hash": ""
+  },
+  "engine/README.md": {
+    "mtime": 1797896723.972972,
+    "seen": 1797897652.4715438,
+    "ast_hash": "b966b1bbc8c2bd8cc96794772bff96e0",
+    "semantic_hash": ""
+  },
+  "engine/benchmarks/README.md": {
+    "mtime": 1797897500.598954,
+    "seen": 1797897652.4715447,
+    "ast_hash": "9e323495ff935968fad65b553e7e1f09",
+    "semantic_hash": ""
+  },
+  "experiments/README.md": {
+    "mtime": 1797897500.570431,
+    "seen": 1797897652.471546,
+    "ast_hash": "abeba31f2ffb231b67e98b11cbe1534c",
+    "semantic_hash": ""
+  },
+  "research/README.md": {
+    "mtime": 1797897447.58276,
+    "seen": 1797897652.4715471,
+    "ast_hash": "2df406001134c72d1c880da0eae8c198",
+    "semantic_hash": ""
+  },
+  "research/hypotheses/README.md": {
+    "mtime": 1797897447.703262,
+    "seen": 1797897652.4715483,
+    "ast_hash": "a264bce3d29451ce9cd1d67fd628e6ae",
+    "semantic_hash": ""
+  },
+  "research/literature/related-work.md": {
+    "mtime": 1797897447.6413567,
+    "seen": 1797897652.4715497,
+    "ast_hash": "a43a5ebb5ad92e7ef4368ee1a2d5922b",
+    "semantic_hash": ""
+  },
+  "research/methodology/README.md": {
+    "mtime": 1797897447.7578275,
+    "seen": 1797897652.4715517,
+    "ast_hash": "93aae3d14698bb23c2172f03fd997bbf",
+    "semantic_hash": ""
+  },
+  "research/papers/README.md": {
+    "mtime": 1797897447.8568463,
+    "seen": 1797897652.471553,
+    "ast_hash": "c81d3368ea77bc31a2a0850c5c55be9e",
+    "semantic_hash": ""
+  },
+  "research/results/README.md": {
+    "mtime": 1797897447.8054118,
+    "seen": 1797897652.471554,
+    "ast_hash": "614e08f2c89400d0f9f2687218a53438",
+    "semantic_hash": ""
+  },
+  "studio/README.md": {
+    "mtime": 1797897500.6260958,
+    "seen": 1797897652.471555,
+    "ast_hash": "2341f83365352700f97d40f700ce55f7",
+    "semantic_hash": ""
+  },
+  "studio/package-lock.json": {
+    "mtime": 1797897260.2412152,
+    "seen": 1797897652.4715564,
+    "ast_hash": "8d7a5c08fe6210a9954d35705ecb01c9",
+    "semantic_hash": ""
+  }
+}

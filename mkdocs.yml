@@ -1,0 +1,45 @@
+site_name: NeuroWeave
+site_description: A from-scratch NumPy neural network engine for research on adaptive sparse connectivity.
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: blue grey
+    accent: cyan
+  features:
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Quick start: quickstart.md
+  - Architecture: architecture.md
+  - Mathematics:
+      - Notation and forward propagation: math/forward-propagation.md
+      - Backpropagation and the chain rule: math/backpropagation.md
+      - Activation functions: math/activations.md
+      - Loss functions: math/losses.md
+      - Initialization: math/initialization.md
+      - Optimization: math/optimization.md
+      - Gradient checking: math/gradient-checking.md
+  - Reproducibility: reproducibility.md
+  - Roadmap: roadmap.md

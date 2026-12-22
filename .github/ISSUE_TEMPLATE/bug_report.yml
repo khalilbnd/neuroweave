@@ -1,0 +1,32 @@
+name: Bug report
+description: Something computes the wrong value, crashes, or behaves unexpectedly.
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the full error message or the incorrect values you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A short script with fixed seeds that reproduces the problem.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "neuroweave 0.1.0.dev0, Python 3.12, NumPy 2.x, OS"
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+{
+  "name": "@neuroweave/studio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "NeuroWeave Research Studio (planned, Phase 5). Currently TypeScript tooling only.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}
