@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Experiment artefacts (results are committed deliberately under research/results/)
+outputs/
+runs/
+*.npz
+
+# Node / studio
+node_modules/
+studio/dist/
+*.tsbuildinfo
+
+# Docs
+site/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local tool state
+.claude/settings.local.json
+
+# graphify (graph.json is committed; the cache is local)
+graphify-out/cache/

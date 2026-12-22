@@ -1,0 +1,108 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuroweave"
+version = "0.1.0.dev0"
+description = "A from-scratch NumPy neural network engine for research on adaptive sparse connectivity."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "NeuroWeave contributors" }]
+keywords = [
+  "deep-learning",
+  "neural-networks",
+  "sparse-neural-networks",
+  "backpropagation",
+  "numpy",
+  "research",
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+# The core engine depends on NumPy only. Do not add ML frameworks here.
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+# Dataset loaders used by examples and experiments (never by the core engine).
+datasets = ["scikit-learn>=1.3"]
+
+[dependency-groups]
+# Development tools are pinned exactly; uv.lock pins everything transitively.
+dev = [
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.8",
+  "mypy==2.5.0",
+  "scikit-learn>=1.3",
+]
+# Docs are built on Python >= 3.12 only (pymdown-extensions needs >= 3.11.5).
+docs = [
+  "mkdocs==1.6.1; python_version >= '3.12'",
+  "mkdocs-material==9.8.3; python_version >= '3.12'",
+  "pymdown-extensions==14.0.1; python_version >= '3.12'",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["neuroweave"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+  "integration: end-to-end tests that train a model on a real dataset (needs scikit-learn)",
+]
+filterwarnings = ["error"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "B", "UP", "N", "SIM", "C4", "RUF", "NPY", "PT", "RET", "ARG", "PL",
+]
+ignore = [
+  "E501",    # ruff format governs code width; long lines remain only in math docstrings
+  "PLR0913", # numerical APIs legitimately take many keyword arguments
+  "PLR2004", # magic values are normal in numerical tests
+  "N803",    # allow math-style names such as W
+  "N806",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR0915"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+files = ["neuroweave", "tests", "../examples"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn", "sklearn.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------- coverage
+[tool.coverage.run]
+source = ["neuroweave"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
