@@ -26,7 +26,7 @@ claimed. See [`research/`](research/).
 |---|---|
 | **Implemented and verified** | Dense layer · ReLU, Sigmoid, Tanh, Softmax · MSE, cross-entropy · manual backpropagation · SGD (momentum, weight decay) · Glorot/He/LeCun initialization · finite-difference gradient checking · training loop with callbacks, metrics, `.npz` serialization · **sparse training:** `SparseDense` masks, uniform/Erdős–Rényi allocation with exact budgets, pruning and regrowth, active-parameter and layer-density tracking, **SET** and **RigL** (deviations documented) · reproducible Digits example (dense, static sparse, SET, RigL) |
 | **Planned** | ALCB (Phase 3) · multi-seed experiment suite on MNIST/Fashion-MNIST (Phase 4) · local API and React Research Studio (Phase 5) |
-| **Experimental research** | Hypotheses and protocol drafted in [`research/`](research/). **No experiments run, no results.** |
+| **Experimental research** | Pilot study on Digits (dense, static sparse, SET, RigL; 3 densities × 10 seeds) with a pre-registered protocol: [`research/results/2026-12-22-digits-pilot/`](research/results/2026-12-22-digits-pilot/). ALCB is **not yet implemented or evaluated**. |
 
 ## Quick start
 
@@ -93,6 +93,31 @@ scripts/      developer scripts
 ```
 
 Details: [architecture](docs/architecture.md).
+
+## Publication
+
+**Technical report:** M. E. K. Beneddra, *NeuroWeave: A Verified, Reproducible NumPy Framework for Dynamic Sparse Training, with a Pilot Comparison of SET and RigL*, December 2026.
+[ResearchGate](https://www.researchgate.net/publication/419678223_NeuroWeave_A_Verified_Reproducible_NumPy_Framework_for_Dynamic_Sparse_Training_with_a_Pilot_Comparison_of_SET_and_RigL_Technical_Report) · [PDF in this repo](research/papers/neuroweave-tech-report/main.pdf) ·
+[LaTeX source](research/papers/neuroweave-tech-report/)
+
+Every number in the report comes from the recorded runs in
+[`research/results/2026-12-22-digits-pilot/`](research/results/2026-12-22-digits-pilot/)
+and can be regenerated with `experiments/digits_pilot.py`. Headline: RigL beat a static
+sparse mask at every density tested (10%, 20%, 40%), and SET with an equal budget was
+*worse* than the static mask at 40% density (a negative result, discussed in the report).
+These are pilot results on a small dataset.
+
+```bibtex
+@techreport{beneddra2026neuroweave,
+  author      = {Beneddra, Mohamed El Khalil},
+  title       = {NeuroWeave: A Verified, Reproducible NumPy Framework for Dynamic Sparse Training, with a Pilot Comparison of SET and RigL},
+  institution = {Independent research},
+  type        = {Technical Report},
+  year        = {2026},
+  month       = dec,
+  url         = {https://www.researchgate.net/publication/419678223_NeuroWeave_A_Verified_Reproducible_NumPy_Framework_for_Dynamic_Sparse_Training_with_a_Pilot_Comparison_of_SET_and_RigL_Technical_Report}
+}
+```
 
 ## Documentation
 

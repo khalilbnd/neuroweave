@@ -60,6 +60,7 @@ class DigitsConfig:
     algorithm: str = "dense"  # one of ALGORITHMS
     density: float = 0.2  # sparse variants only
     zeta: float = 0.3  # SET
+    set_final_prune: bool = True  # SET as published; False keeps the budget fixed
     drop_fraction: float = 0.3  # RigL alpha
     update_interval: int = 100  # RigL Delta T (steps)
 
@@ -100,7 +101,13 @@ def build_algorithm(
     sparse = [layer for layer in model.layers if isinstance(layer, nw.SparseDense)]
     if config.algorithm == "set":
         topo_rng = np.random.default_rng(np.random.SeedSequence([config.seed, 2]))
-        return SET(sparse, optimizer, rng=topo_rng, zeta=config.zeta)
+        return SET(
+            sparse,
+            optimizer,
+            rng=topo_rng,
+            zeta=config.zeta,
+            prune_after_last_epoch=config.set_final_prune,
+        )
     if config.algorithm == "rigl":
         return RigL(
             sparse,
@@ -161,6 +168,11 @@ def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
             )
 
     test = nw.evaluate(model, loss_fn, x_test, split.y_test)
+    latencies = []
+    for _ in range(20):  # measured wall-clock: full test-set forward pass, eval mode
+        t0 = time.perf_counter()
+        model.predict(x_test)
+        latencies.append(time.perf_counter() - t0)
     cm = nw.confusion_matrix(split.y_test, predicted_labels(model.predict(x_test)), n_classes)
     result: dict[str, Any] = {
         "experiment": "digits_mlp",
@@ -180,6 +192,7 @@ def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
         "test": {"loss": test.loss, "accuracy": test.accuracy},
         "confusion_matrix": cm.tolist(),
         "train_seconds_measured": train_seconds,
+        "inference_seconds_test_set_median_measured": float(np.median(latencies)),
         "environment": {
             "python": sys.version.split()[0],
             "numpy": np.__version__,

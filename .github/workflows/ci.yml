@@ -26,8 +26,8 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked --python 3.12
-      - run: uv run ruff format --check . ../examples
-      - run: uv run ruff check . ../examples
+      - run: uv run ruff format --check . ../examples ../experiments ../research/papers
+      - run: uv run ruff check . ../examples ../experiments ../research/papers
       - run: uv run mypy
 
   test:

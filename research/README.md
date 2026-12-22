@@ -23,7 +23,9 @@ connections across layers according to a per-layer utility signal.
 
 ## Current status (2026-12-22)
 
-* No experiments have been run. **No results exist.**
+* One pilot study has been run: dense, static sparse, SET and RigL on Digits
+  (`results/2026-12-22-digits-pilot/`), written up as a technical report
+  (`papers/neuroweave-tech-report/`). **ALCB has not been implemented or evaluated.**
 * The literature review is a first pass, and closely related prior work already exists
   (see `literature/related-work.md`, especially DSR and SNFS). **No novelty is claimed.**
   Whether ALCB contributes anything beyond prior work is itself an open research question.

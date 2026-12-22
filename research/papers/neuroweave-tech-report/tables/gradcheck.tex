@@ -1,0 +1,14 @@
+\begin{tabular}{lrrc}
+\toprule
+Component & Tensors checked & Max.\ relative error $r$ & Passed \\
+\midrule
+Dense & 3 & $1.5\times10^{-10}$ & yes \\
+SparseDense ($d=0.3$) & 3 & $1.1\times10^{-10}$ & yes \\
+ReLU & 1 & $5.6\times10^{-11}$ & yes \\
+Sigmoid & 1 & $2.2\times10^{-10}$ & yes \\
+Tanh & 1 & $8.9\times10^{-11}$ & yes \\
+Softmax & 1 & $2.7\times10^{-10}$ & yes \\
+MLP + cross-entropy & 5 & $6.6\times10^{-10}$ & yes \\
+Sparse MLP + MSE & 5 & $1.0\times10^{-9}$ & yes \\
+\bottomrule
+\end{tabular}

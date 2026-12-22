@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (pilot study and technical report)
+- `experiments/digits_pilot.py`: 130-run pilot (dense, static sparse, SET, SET with equal
+  budget, RigL; densities 0.1/0.2/0.4; seeds 0–9) with paired t-tests, Holm correction and
+  Wilcoxon checks. Recorded outputs and the pre-specified protocol are in
+  `research/results/2026-12-22-digits-pilot/`.
+- Technical report (LaTeX source, figure/table generator and PDF) in
+  `research/papers/neuroweave-tech-report/`, published on ResearchGate.
+- Digits example: `set_final_prune` option (equal-budget SET) and a measured
+  inference-latency field.
+
 ### Added (Phase 2: sparse neural networks)
 - `SparseDense` layer: connectivity mask, masked forward and gradient, unmasked
   `dense_weight_grad`, exactly-zero inactive weights, validated `rewire`.

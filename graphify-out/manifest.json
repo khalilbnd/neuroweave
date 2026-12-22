@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1797902186.1856966,
-    "seen": 1797903582.6747797,
-    "ast_hash": "0f0e19c7458edd7c632406c2ee62e6f3",
+    "mtime": 1797908455.1691618,
+    "seen": 1797908467.7264137,
+    "ast_hash": "0c2dc2b3eba2a3f062548783e8efbc53",
     "semantic_hash": ""
   },
   "docs/javascripts/mathjax.js": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "examples/digits_mlp.py": {
-    "mtime": 1797903377.9854143,
-    "seen": 1797903582.6749885,
-    "ast_hash": "5c6bf4dabfae5603550931d215529e01",
+    "mtime": 1797906916.0853555,
+    "seen": 1797908467.7266133,
+    "ast_hash": "192acdf2cf8f6908b68128392125f563",
     "semantic_hash": ""
   },
   "mkdocs.yml": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1797903488.4511325,
-    "seen": 1797903582.6750112,
-    "ast_hash": "0b77b955d6cb153a4651c69230dcef91",
+    "mtime": 1797908418.4697695,
+    "seen": 1797908467.726641,
+    "ast_hash": "f078e7019505b2e441c1d597fde69657",
     "semantic_hash": ""
   },
   "CODE_OF_CONDUCT.md": {
@@ -390,9 +390,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797903488.4511325,
-    "seen": 1797903582.6750216,
-    "ast_hash": "4c17770b11061c176f2ff85eafed4e68",
+    "mtime": 1797908418.453759,
+    "seen": 1797908467.7266493,
+    "ast_hash": "ec6bc8edc59cb825bb0e8dc356d0b3bf",
     "semantic_hash": ""
   },
   "SECURITY.md": {
@@ -498,9 +498,9 @@
     "semantic_hash": ""
   },
   "research/README.md": {
-    "mtime": 1797897447.58276,
-    "seen": 1797897652.4715471,
-    "ast_hash": "2df406001134c72d1c880da0eae8c198",
+    "mtime": 1797908418.4557624,
+    "seen": 1797908467.7266977,
+    "ast_hash": "9218e4325b4d2117f991bd46bac005dc",
     "semantic_hash": ""
   },
   "research/hypotheses/README.md": {
@@ -522,15 +522,15 @@
     "semantic_hash": ""
   },
   "research/papers/README.md": {
-    "mtime": 1797897447.8568463,
-    "seen": 1797897652.471553,
-    "ast_hash": "c81d3368ea77bc31a2a0850c5c55be9e",
+    "mtime": 1797908418.4687686,
+    "seen": 1797908467.7267082,
+    "ast_hash": "eb26cf1451e39266622ce350cc92d4ea",
     "semantic_hash": ""
   },
   "research/results/README.md": {
-    "mtime": 1797897447.8054118,
-    "seen": 1797897652.471554,
-    "ast_hash": "614e08f2c89400d0f9f2687218a53438",
+    "mtime": 1797908418.4677687,
+    "seen": 1797908467.7267137,
+    "ast_hash": "5422a842a5d42803e97a2e3eff95c56e",
     "semantic_hash": ""
   },
   "studio/README.md": {
@@ -651,6 +651,48 @@
     "mtime": 1797903454.4387274,
     "seen": 1797903582.6751091,
     "ast_hash": "d33a15e8630e18f37a5bbeea6e612377",
+    "semantic_hash": ""
+  },
+  "experiments/digits_pilot.py": {
+    "mtime": 1797908454.8298113,
+    "seen": 1797908467.726616,
+    "ast_hash": "9cb75bb168992b837def6c377761794e",
+    "semantic_hash": ""
+  },
+  "research/papers/neuroweave-tech-report/make_assets.py": {
+    "mtime": 1797908454.8298113,
+    "seen": 1797908467.7266212,
+    "ast_hash": "638882818cc85e5d3ec31f7856315948",
+    "semantic_hash": ""
+  },
+  "research/results/2026-12-22-digits-pilot/stats.json": {
+    "mtime": 1797907001.8202648,
+    "seen": 1797908467.726624,
+    "ast_hash": "26072b43d5346cf65c56f7e85a92b66f",
+    "semantic_hash": ""
+  },
+  "research/results/2026-12-22-digits-pilot/protocol.md": {
+    "mtime": 1797907148.262499,
+    "seen": 1797908467.7267106,
+    "ast_hash": "2fd3f45891ffba7ee5309368bd00d101",
+    "semantic_hash": ""
+  },
+  "research/papers/neuroweave-tech-report/figures/accuracy_by_density.pdf": {
+    "mtime": 1797907105.0909564,
+    "seen": 1797908467.7267244,
+    "ast_hash": "45031ce1e5a22b442316a424e17897c7",
+    "semantic_hash": ""
+  },
+  "research/papers/neuroweave-tech-report/figures/paired_differences.pdf": {
+    "mtime": 1797907105.3399217,
+    "seen": 1797908467.7267268,
+    "ast_hash": "4c1d6ffffb2f586eed167afab8364181",
+    "semantic_hash": ""
+  },
+  "research/papers/neuroweave-tech-report/main.pdf": {
+    "mtime": 1797907580.3338945,
+    "seen": 1797908467.7267287,
+    "ast_hash": "ba7cfeef4a134f85c270e2906c0d2397",
     "semantic_hash": ""
   },
   "studio/package-lock.json": {
