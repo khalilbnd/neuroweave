@@ -67,7 +67,7 @@ jobs:
           enable-cache: true
       - run: uv sync --locked --python 3.12
       - run: uv run python ../examples/digits_mlp.py --seed 0 --output ../outputs/digits_seed0.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: digits-seed0
           path: outputs/digits_seed0.json
