@@ -1,6 +1,16 @@
-"""Dynamic sparse training algorithms. **Not implemented yet (Phases 2-3).**
+"""Dynamic sparse training algorithms, implemented as training callbacks.
 
-Planned: SET (Mocanu et al., 2018), RigL (Evci et al., 2020) and the experimental ALCB
-(Adaptive Layer-Wise Connectivity Budgeting) research algorithm. See ``docs/roadmap.md``
-and ``research/``.
+* :class:`SET`: Sparse Evolutionary Training (Mocanu et al., 2018)
+* :class:`RigL`: Rigged Lottery (Evci et al., 2020)
+
+A *static* sparse baseline needs no algorithm: train ``SparseDense`` layers without a
+callback and their masks never change.
+
+ALCB (Phase 3) is not implemented yet.
 """
+
+from neuroweave.algorithms.base import DynamicSparseAlgorithm, TopologyUpdate
+from neuroweave.algorithms.rigl import RigL
+from neuroweave.algorithms.set_ import SET
+
+__all__ = ["SET", "DynamicSparseAlgorithm", "RigL", "TopologyUpdate"]

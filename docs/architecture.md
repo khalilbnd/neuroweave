@@ -7,15 +7,15 @@ engine/            Python package (NumPy-only core), tests, benchmarks
   neuroweave/
     tensor/        Parameter, dtypes, seeded RNGs, input validation
     autograd/      finite-difference gradient checking (manual backprop lives in layers)
-    layers/        Layer contract, Dense, Sequential, initializers
+    layers/        Layer contract, Dense, SparseDense, Sequential, initializers
     activations/   stable functional forms + activation layers
     losses/        MSE, cross-entropy
     optimizers/    SGD
-    training/      fit / evaluate loops, splitting, batching, standardization
-    metrics/       accuracy, confusion matrix
+    training/      fit / evaluate loops, callbacks, monitors, splitting, batching
+    metrics/       accuracy, confusion matrix, sparsity reports
     serialization/ pickle-free .npz state files
-    topology/      (Phase 2, empty) masks, pruning, regrowth
-    algorithms/    (Phases 2-3, empty) SET, RigL, ALCB
+    topology/      masks, layer-wise budget allocation, pruning, regrowth, schedules
+    algorithms/    SET, RigL as training callbacks (ALCB planned, Phase 3)
 studio/            TypeScript Research Studio (Phase 5; tooling only)
 experiments/       experiment configurations and drivers (Phase 4)
 research/          literature review, hypotheses, methodology, results, papers
@@ -55,6 +55,20 @@ Every loss averages over the batch, so learning rates do not depend on batch siz
 
 ### `Optimizer`
 `step()` reads `Parameter.grad` and updates `Parameter.value` in place.
+`reset_state(param, where)` clears per-element state such as momentum. Sparse training
+calls it for pruned and regrown connections.
+
+### `Callback`
+`fit` calls `on_train_begin`, `on_step_end` (after each optimizer step),
+`on_epoch_end` and `on_train_end`. Dynamic sparse algorithms are callbacks, so the
+training loop knows nothing about sparsity, and a static sparse model is simply
+`SparseDense` layers trained without a callback.
+
+### `SparseDense`
+A `Dense` subclass with a boolean `mask`. The forward pass uses $W \odot M$, the weight
+gradient is masked, and the unmasked $X^\top G$ is kept as `dense_weight_grad` for
+gradient-based regrowth. Inactive weights are held at exactly 0. Topology changes go
+through `rewire(drop, grow, values)`, which validates before mutating.
 
 ## Why manual backpropagation rather than a tape-based autograd?
 

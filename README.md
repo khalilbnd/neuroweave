@@ -24,8 +24,8 @@ claimed. See [`research/`](research/).
 
 | Area | State |
 |---|---|
-| **Implemented and verified** | Dense layer · ReLU, Sigmoid, Tanh, Softmax · MSE, cross-entropy · manual backpropagation · SGD (momentum, weight decay) · Glorot/He/LeCun initialization · finite-difference gradient checking · training loop, metrics, `.npz` serialization · reproducible Digits example |
-| **Planned** | Sparse masks, pruning and regrowth (Phase 2) · SET and RigL (Phase 2) · ALCB (Phase 3) · multi-seed experiment suite on MNIST/Fashion-MNIST (Phase 4) · local API and React Research Studio (Phase 5) |
+| **Implemented and verified** | Dense layer · ReLU, Sigmoid, Tanh, Softmax · MSE, cross-entropy · manual backpropagation · SGD (momentum, weight decay) · Glorot/He/LeCun initialization · finite-difference gradient checking · training loop with callbacks, metrics, `.npz` serialization · **sparse training:** `SparseDense` masks, uniform/Erdős–Rényi allocation with exact budgets, pruning and regrowth, active-parameter and layer-density tracking, **SET** and **RigL** (deviations documented) · reproducible Digits example (dense, static sparse, SET, RigL) |
+| **Planned** | ALCB (Phase 3) · multi-seed experiment suite on MNIST/Fashion-MNIST (Phase 4) · local API and React Research Studio (Phase 5) |
 | **Experimental research** | Hypotheses and protocol drafted in [`research/`](research/). **No experiments run, no results.** |
 
 ## Quick start
@@ -33,7 +33,7 @@ claimed. See [`research/`](research/).
 ```bash
 cd engine
 uv sync                     # locked environment: NumPy + dev tools
-uv run pytest               # 110 tests, including gradient checks
+uv run pytest               # full suite, including gradient checks
 uv run python ../examples/digits_mlp.py --seed 0
 ```
 
@@ -51,7 +51,20 @@ for result in nw.check_model_gradients(model, loss, x_train[:8], y_train[:8]):
     print(result)
 ```
 
-See [installation](docs/installation.md) and the [quick start](docs/quickstart.md).
+Sparse training uses the same loop. A dynamic sparse algorithm is a callback:
+
+```python
+from neuroweave.algorithms import RigL
+
+l1, l2 = nw.SparseDense(64, 64, rng=0, density=0.2), nw.SparseDense(64, 10, rng=1, density=0.2)
+model = nw.Sequential([l1, nw.ReLU(), l2])
+opt = nw.SGD(model.parameters(), lr=0.05, momentum=0.9)
+rigl = RigL([l1, l2], opt, drop_fraction=0.3, update_interval=100)
+nw.fit(model, loss, opt, x_train, y_train, epochs=30, batch_size=32, rng=2, callbacks=[rigl])
+```
+
+See [installation](docs/installation.md), the [quick start](docs/quickstart.md), and the
+[SET](docs/algorithms/set.md) and [RigL](docs/algorithms/rigl.md) pages.
 
 ## Principles
 
@@ -87,7 +100,8 @@ The mathematical documentation covers [forward propagation](docs/math/forward-pr
 [backpropagation and the chain rule](docs/math/backpropagation.md),
 [activations](docs/math/activations.md), [losses](docs/math/losses.md),
 [initialization](docs/math/initialization.md), [optimization](docs/math/optimization.md)
-and [gradient checking](docs/math/gradient-checking.md). Build the site locally with:
+[gradient checking](docs/math/gradient-checking.md) and
+[sparse connectivity](docs/math/sparse-connectivity.md). Build the site locally with:
 
 ```bash
 cd engine && uv sync --group docs && uv run mkdocs build --strict -f ../mkdocs.yml

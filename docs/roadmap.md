@@ -13,16 +13,17 @@ SGD (momentum, weight decay), deterministic initialization, finite-difference gr
 checking, training/evaluation loops, metrics, pickle-free serialization, and a
 reproducible Digits example.
 
-## Phase 2: sparse neural networks (Planned)
-Connectivity masks applied to `Dense` weights and gradients, sparse initialization
-(uniform and Erdős–Rényi), magnitude pruning, random and gradient-based regrowth, active
-parameter counting, per-layer density monitoring, and topology update schedules.
-SET and RigL will be implemented as independently testable algorithms, with any deviation
-from the papers documented.
+## Phase 2: sparse neural networks (Done)
+`SparseDense` (masked weights and gradients, with the dense gradient kept for regrowth),
+exact-count random masks, uniform and Erdős–Rényi layer-wise allocation with exact
+integer budgets, magnitude and SET-style signed pruning, random and gradient regrowth,
+cosine/interval schedules, active-parameter counting, layer-wise density monitoring,
+training callbacks, and SET and RigL as independently tested algorithms. Deviations from
+the papers are listed in the [SET](algorithms/set.md) and [RigL](algorithms/rigl.md) pages.
 
-Open design question: masks as dense boolean arrays (simple, and fast at the small sizes
-targeted) or as SciPy sparse matrices (memory-efficient at high sparsity). Phase 2 will
-measure both before committing.
+Masks are dense boolean arrays, and computation uses dense NumPy kernels on $W \odot M$.
+Sparsity therefore reduces theoretical operation counts only. Whether SciPy sparse
+kernels give measured speed-ups at these sizes is deferred to the Phase 4 benchmarks.
 
 ## Phase 3: ALCB research algorithm (Planned)
 Adaptive Layer-Wise Connectivity Budgeting: layer utility signals, EMA smoothing,

@@ -19,6 +19,7 @@ parameters to a separate optimizer if that is unwanted.
 from collections.abc import Iterable
 
 import numpy as np
+import numpy.typing as npt
 
 from neuroweave.optimizers.base import Optimizer
 from neuroweave.tensor.parameter import Parameter
@@ -56,6 +57,13 @@ class SGD(Optimizer):
                 v += g
                 g = v
             p.value -= self.lr * g
+
+    def reset_state(self, param: Parameter, where: npt.NDArray[np.bool_]) -> None:
+        index = self._index_of(param)
+        if where.shape != param.shape:
+            raise ValueError(f"where has shape {where.shape}, parameter has {param.shape}")
+        if self._velocity is not None:
+            self._velocity[index][where] = 0.0
 
     def __repr__(self) -> str:
         return f"SGD(lr={self.lr}, momentum={self.momentum}, weight_decay={self.weight_decay})"

@@ -38,3 +38,27 @@ def test_digits_example_learns_and_is_reproducible() -> None:
     )
     assert losses == [r["train_loss"] for r in second["history"]]
     assert first["test"] == second["test"]
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("algorithm", ["static", "set", "rigl"])
+def test_sparse_variants_train(algorithm: str) -> None:
+    example = _load_example()
+    config = example.DigitsConfig(
+        seed=0, epochs=4, algorithm=algorithm, density=0.2, update_interval=20
+    )
+    result = example.run(config, verbose=False)
+    assert result["test"]["accuracy"] > 0.6  # chance is 0.1
+    layers = result["sparsity"]["layers"]
+    assert [lr["active"] for lr in layers][1] <= round(0.2 * 640)
+    updates = result["topology_updates"]
+    if algorithm == "static":
+        assert updates == []
+    else:
+        assert updates, "dynamic algorithms must rewire at least once"
+
+
+def test_unknown_algorithm_is_rejected() -> None:
+    example = _load_example()
+    with pytest.raises(ValueError, match="algorithm"):
+        example.run(example.DigitsConfig(algorithm="nope"), verbose=False)

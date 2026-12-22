@@ -12,7 +12,9 @@ losses *during* the epoch (parameters change between batches). The validation lo
 computed after the epoch with fixed parameters.
 """
 
+import math
 import time
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -26,6 +28,7 @@ from neuroweave.optimizers.base import Optimizer
 from neuroweave.tensor.random import SeedLike, make_rng
 from neuroweave.tensor.types import FloatArray
 from neuroweave.tensor.validation import as_float_array, check_finite
+from neuroweave.training.callbacks import Callback, TrainState
 from neuroweave.training.data import iterate_minibatches
 
 
@@ -88,8 +91,14 @@ def train_epoch(
     *,
     batch_size: int,
     rng: np.random.Generator,
+    callbacks: Sequence[Callback] = (),
+    state: TrainState | None = None,
 ) -> float:
-    """One pass over shuffled mini-batches; returns the sample-weighted mean batch loss."""
+    """One pass over shuffled mini-batches; returns the sample-weighted mean batch loss.
+
+    If ``state`` is given, ``state.step`` is advanced and ``on_step_end`` is called on every
+    callback after each optimizer step.
+    """
     model.train()
     total, count = 0.0, 0
     for idx in iterate_minibatches(len(x), batch_size, rng):
@@ -101,6 +110,10 @@ def train_epoch(
             )
         model.backward(loss_fn.backward())
         optimizer.step()
+        if state is not None:
+            state.step += 1
+            for cb in callbacks:
+                cb.on_step_end(state)
         total += batch_loss * len(idx)
         count += len(idx)
     return total / count
@@ -117,8 +130,12 @@ def fit(
     batch_size: int,
     rng: SeedLike,
     validation_data: tuple[npt.ArrayLike, npt.ArrayLike] | None = None,
+    callbacks: Sequence[Callback] = (),
 ) -> History:
-    """Train ``model`` for ``epochs`` epochs; deterministic given ``rng`` and the model's init."""
+    """Train ``model`` for ``epochs`` epochs; deterministic given ``rng`` and the model's init.
+
+    ``callbacks`` are invoked as described in :mod:`neuroweave.training.callbacks`.
+    """
     if epochs <= 0 or batch_size <= 0:
         raise ValueError(f"epochs and batch_size must be positive, got {epochs}, {batch_size}")
     x = as_float_array(x_train, "x_train")
@@ -128,9 +145,25 @@ def fit(
         raise ValueError(f"x_train and y_train differ in length: {len(x)} vs {len(y)}")
     gen = make_rng(rng)
     history = History()
+    state = TrainState(epochs=epochs, steps_per_epoch=math.ceil(len(x) / batch_size))
+    for cb in callbacks:
+        cb.on_train_begin(state)
     for epoch in range(1, epochs + 1):
         start = time.perf_counter()
-        train_loss = train_epoch(model, loss_fn, optimizer, x, y, batch_size=batch_size, rng=gen)
+        train_loss = train_epoch(
+            model,
+            loss_fn,
+            optimizer,
+            x,
+            y,
+            batch_size=batch_size,
+            rng=gen,
+            callbacks=callbacks,
+            state=state,
+        )
+        state.epoch = epoch
+        for cb in callbacks:
+            cb.on_epoch_end(state)
         val = evaluate(model, loss_fn, *validation_data) if validation_data is not None else None
         history.records.append(
             EpochRecord(
@@ -141,5 +174,7 @@ def fit(
                 seconds=time.perf_counter() - start,
             )
         )
+    for cb in callbacks:
+        cb.on_train_end(state)
     model.train()
     return history

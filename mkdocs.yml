@@ -41,5 +41,9 @@ nav:
       - Initialization: math/initialization.md
       - Optimization: math/optimization.md
       - Gradient checking: math/gradient-checking.md
+      - Sparse connectivity: math/sparse-connectivity.md
+  - Algorithms:
+      - SET: algorithms/set.md
+      - RigL: algorithms/rigl.md
   - Reproducibility: reproducibility.md
   - Roadmap: roadmap.md

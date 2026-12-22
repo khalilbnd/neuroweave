@@ -6,7 +6,7 @@ from its subpackage (for example ``neuroweave.layers.Dense``).
 
 from neuroweave.activations import ReLU, Sigmoid, Softmax, Tanh
 from neuroweave.autograd import check_layer_gradients, check_model_gradients, numerical_gradient
-from neuroweave.layers import Dense, Layer, Sequential
+from neuroweave.layers import Dense, Layer, Sequential, SparseDense
 from neuroweave.losses import CrossEntropyLoss, Loss, MSELoss
 from neuroweave.metrics import accuracy, confusion_matrix
 from neuroweave.optimizers import SGD, Optimizer
@@ -30,6 +30,7 @@ __all__ = [
     "Sequential",
     "Sigmoid",
     "Softmax",
+    "SparseDense",
     "Tanh",
     "__version__",
     "accuracy",

@@ -63,6 +63,7 @@ class Dense(Layer):
             Parameter(np.zeros(out_features, dtype=dtype), "bias") if bias else None
         )
         self._x: FloatArray | None = None
+        self._w: FloatArray | None = None
 
     def forward(self, x: FloatArray) -> FloatArray:
         x = as_float_array(x, "Dense input", ndim=2)
@@ -71,19 +72,30 @@ class Dense(Layer):
                 f"Dense expected input with {self.in_features} features, got shape {x.shape}"
             )
         self._x = x
-        y: FloatArray = x @ self.weight.value
+        self._w = self._effective_weight()
+        y: FloatArray = x @ self._w
         if self.bias is not None:
             y = y + self.bias.value
         return y
 
     def backward(self, grad_output: FloatArray) -> FloatArray:
         x = require_cache(self._x, self)
+        w = require_cache(self._w, self)
         check_grad_shape(grad_output, (x.shape[0], self.out_features), self)
-        np.matmul(x.T, grad_output, out=self.weight.grad)
+        self._store_weight_grad(x.T @ grad_output)
         if self.bias is not None:
             np.sum(grad_output, axis=0, out=self.bias.grad)
-        grad_input: FloatArray = grad_output @ self.weight.value.T
+        grad_input: FloatArray = grad_output @ w.T
         return grad_input
+
+    # Extension points used by SparseDense -------------------------------------------
+    def _effective_weight(self) -> FloatArray:
+        """The weight matrix used in the forward pass (``W`` here, ``W ⊙ M`` when masked)."""
+        return self.weight.value
+
+    def _store_weight_grad(self, full_grad: FloatArray) -> None:
+        """Write ``∂L/∂W = Xᵀ G`` into ``weight.grad``."""
+        self.weight.grad[...] = full_grad
 
     def parameters(self) -> list[Parameter]:
         return [self.weight] if self.bias is None else [self.weight, self.bias]

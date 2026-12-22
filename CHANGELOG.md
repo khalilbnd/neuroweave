@@ -6,7 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### Added
+### Added (Phase 2: sparse neural networks)
+- `SparseDense` layer: connectivity mask, masked forward and gradient, unmasked
+  `dense_weight_grad`, exactly-zero inactive weights, validated `rewire`.
+- `neuroweave.topology`: exact-count random masks; uniform and Erdős–Rényi layer-wise
+  densities; largest-remainder integer budget allocation; magnitude and SET signed
+  pruning; random and gradient regrowth; cosine-decay and interval schedules.
+- `neuroweave.algorithms`: `SET` and `RigL` as training callbacks, with per-update
+  `TopologyUpdate` history. Deviations from the papers are documented.
+- Training callbacks (`Callback`, `TrainState`, `fit(..., callbacks=...)`) and a
+  `DensityMonitor`.
+- `Optimizer.reset_state` (momentum reset for pruned and regrown connections).
+- `neuroweave.metrics.sparsity_report` and `count_active_parameters`.
+- Digits example: `--algorithm {dense,static,set,rigl}` and `--density`.
+- Docs: sparse connectivity math, SET and RigL pages with deviation tables.
+
+### Changed
+- `Dense` exposes `_effective_weight` / `_store_weight_grad` hooks (no numerical change;
+  the dense Digits result is bit-identical).
+
+### Added (Phases 0-1)
 - Monorepo structure: `engine/`, `studio/`, `experiments/`, `research/`, `docs/`,
   `examples/`, `scripts/`.
 - Python packaging with a `uv.lock` lockfile; Ruff, strict mypy, pytest configuration.

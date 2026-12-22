@@ -1,5 +1,9 @@
 """Train a two-layer MLP on the scikit-learn Digits dataset with the NeuroWeave engine.
 
+Supports a dense model and three sparse variants with the same weight initialization:
+``static`` (fixed random mask), ``set`` (Mocanu et al., 2018) and ``rigl`` (Evci et al.,
+2020). Every sparse layer has the same density (uniform allocation).
+
 scikit-learn is used **only** to load the dataset (1,797 8x8 grayscale digits, 10 classes).
 All model computation (forward, backward, optimization) is NeuroWeave/NumPy.
 
@@ -7,12 +11,18 @@ Protocol (fully determined by the seed):
   1. Stratified split: 70% train, 15% validation, 15% test.
   2. Standardize features with statistics from the training split only.
   3. Model: Dense(64 -> H) -> ReLU -> Dense(H -> 10), logits + softmax cross-entropy.
+     Sparse variants use SparseDense layers. Their masks are drawn after the weights from
+     the same per-layer stream, so they start from the dense model's weights, masked.
   4. SGD with momentum, mini-batches reshuffled every epoch.
   5. The test split is evaluated once, after training. Validation is used for monitoring.
 
 Usage:
     cd engine
     uv run python ../examples/digits_mlp.py --seed 0 --output ../outputs/digits_seed0.json
+    uv run python ../examples/digits_mlp.py --algorithm rigl --density 0.2 --seed 0
+
+This is a usage example and smoke test, not a benchmark. Controlled multi-seed comparisons
+are Phase 4 (see research/methodology/).
 """
 
 from __future__ import annotations
@@ -29,8 +39,11 @@ from typing import Any
 import numpy as np
 
 import neuroweave as nw
-from neuroweave.metrics import predicted_labels
+from neuroweave.algorithms import SET, DynamicSparseAlgorithm, RigL
+from neuroweave.metrics import predicted_labels, sparsity_report
 from neuroweave.training import Standardizer, train_val_test_split
+
+ALGORITHMS = ("dense", "static", "set", "rigl")
 
 
 @dataclass(frozen=True)
@@ -44,6 +57,11 @@ class DigitsConfig:
     weight_decay: float = 1e-4
     val_fraction: float = 0.15
     test_fraction: float = 0.15
+    algorithm: str = "dense"  # one of ALGORITHMS
+    density: float = 0.2  # sparse variants only
+    zeta: float = 0.3  # SET
+    drop_fraction: float = 0.3  # RigL alpha
+    update_interval: int = 100  # RigL Delta T (steps)
 
 
 def load_digits() -> tuple[np.ndarray, np.ndarray]:
@@ -62,16 +80,40 @@ def build_model(config: DigitsConfig, n_features: int, n_classes: int) -> nw.Seq
     # Separate, seed-derived streams for each layer keep initialization independent of
     # the data-shuffling stream.
     seeds = np.random.SeedSequence(config.seed).spawn(2)
-    return nw.Sequential(
-        [
-            nw.Dense(n_features, config.hidden, rng=np.random.default_rng(seeds[0])),
-            nw.ReLU(),
-            nw.Dense(config.hidden, n_classes, rng=np.random.default_rng(seeds[1])),
+    rngs = [np.random.default_rng(s) for s in seeds]
+    shapes = [(n_features, config.hidden), (config.hidden, n_classes)]
+    if config.algorithm == "dense":
+        layers: list[nw.Dense] = [
+            nw.Dense(a, b, rng=g) for (a, b), g in zip(shapes, rngs, strict=True)
         ]
-    )
+    else:
+        layers = [
+            nw.SparseDense(a, b, rng=g, density=config.density)
+            for (a, b), g in zip(shapes, rngs, strict=True)
+        ]
+    return nw.Sequential([layers[0], nw.ReLU(), layers[1]])
+
+
+def build_algorithm(
+    config: DigitsConfig, model: nw.Sequential, optimizer: nw.SGD
+) -> DynamicSparseAlgorithm | None:
+    sparse = [layer for layer in model.layers if isinstance(layer, nw.SparseDense)]
+    if config.algorithm == "set":
+        topo_rng = np.random.default_rng(np.random.SeedSequence([config.seed, 2]))
+        return SET(sparse, optimizer, rng=topo_rng, zeta=config.zeta)
+    if config.algorithm == "rigl":
+        return RigL(
+            sparse,
+            optimizer,
+            drop_fraction=config.drop_fraction,
+            update_interval=config.update_interval,
+        )
+    return None
 
 
 def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
+    if config.algorithm not in ALGORITHMS:
+        raise ValueError(f"algorithm must be one of {ALGORITHMS}, got {config.algorithm!r}")
     x, y = load_digits()
     n_classes = int(y.max()) + 1
     split_rng, shuffle_rng = (
@@ -94,6 +136,7 @@ def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
     optimizer = nw.SGD(
         model.parameters(), lr=config.lr, momentum=config.momentum, weight_decay=config.weight_decay
     )
+    algorithm = build_algorithm(config, model, optimizer)
 
     start = time.perf_counter()
     history = nw.fit(
@@ -106,6 +149,7 @@ def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
         batch_size=config.batch_size,
         rng=shuffle_rng,
         validation_data=(x_val, split.y_val),
+        callbacks=[] if algorithm is None else [algorithm],
     )
     train_seconds = time.perf_counter() - start
 
@@ -130,6 +174,8 @@ def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
             "n_classes": n_classes,
         },
         "model": {"architecture": repr(model), "num_parameters": model.num_parameters()},
+        "sparsity": sparsity_report(model).to_dict(),
+        "topology_updates": [] if algorithm is None else algorithm.history_dicts(),
         "history": history.to_dict()["records"],
         "test": {"loss": test.loss, "accuracy": test.accuracy},
         "confusion_matrix": cm.tolist(),
@@ -143,7 +189,12 @@ def run(config: DigitsConfig, verbose: bool = True) -> dict[str, Any]:
         },
     }
     if verbose:
-        print(f"test_loss {test.loss:.4f}  test_acc {test.accuracy:.4f}  ({train_seconds:.2f}s)")
+        report = sparsity_report(model)
+        print(
+            f"test_loss {test.loss:.4f}  test_acc {test.accuracy:.4f}  "
+            f"active_params {report.active_parameters}/{report.total_parameters}  "
+            f"({train_seconds:.2f}s)"
+        )
     return result
 
 

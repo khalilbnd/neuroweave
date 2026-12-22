@@ -6,9 +6,10 @@ reorganize its connections during training and stay competitive with fewer activ
 parameters.
 
 !!! warning "Project status: pre-alpha (v0.1.0.dev0)"
-    Only the **dense engine** (Phase 1) is implemented and verified. Sparse training (SET,
-    RigL), the ALCB research algorithm, the experiment suite and the Research Studio are
-    *planned* and listed on the [roadmap](roadmap.md). No research results exist yet.
+    The **dense engine** (Phase 1) and **sparse training** (Phase 2: masks, pruning,
+    regrowth, SET, RigL) are implemented and verified. The ALCB research algorithm, the
+    experiment suite and the Research Studio are *planned* (see the [roadmap](roadmap.md)).
+    No research results exist yet.
 
 ## What is implemented
 
@@ -21,7 +22,11 @@ parameters.
 | Deterministic initialization (Glorot, He, LeCun) | Implemented, tested |
 | Finite-difference gradient checker | Implemented, and tested on known-wrong gradients |
 | Training loop, evaluation, metrics, `.npz` state files | Implemented, tested |
-| Reproducible Digits example | Implemented |
+| `SparseDense` masked layer, sparse initialization, active-parameter counting | Implemented, gradient-checked |
+| Uniform / Erdős–Rényi layer-wise allocation with exact integer budgets | Implemented, tested |
+| Pruning (magnitude, SET signed) and regrowth (random, gradient) | Implemented, tested |
+| SET and RigL (training callbacks), with documented deviations | Implemented, tested |
+| Reproducible Digits example (dense, static sparse, SET, RigL) | Implemented |
 
 ## Design principles
 

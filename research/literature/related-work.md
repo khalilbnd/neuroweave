@@ -68,8 +68,12 @@ That would be a legitimate negative result.
 * Erdős–Rényi sparse initialization. After each epoch, remove a fraction $\zeta$ of the
   smallest-magnitude weights in each layer, and regrow the same number at random positions.
   Per-layer counts are fixed.
-* Relevance: **to be implemented in Phase 2** as a baseline. Layer densities are static.
-* Verified: no
+* Relevance: **implemented in Phase 2** (`neuroweave.algorithms.SET`). Layer densities
+  are static. Details checked: ε = 20 for MLPs, ζ = 0.3, removal per sign class, no
+  regrowth after the last epoch (the final network is smaller). The paper does not state
+  how new weights are initialized.
+* Verified: 2026-12-22, against arXiv v2 (the accepted preprint). Volume 9 / article 2383
+  are not yet confirmed against the Nature page (login wall).
 
 ### Mostafa & Wang, 2019: Dynamic Sparse Reparameterization (DSR)
 * H. Mostafa, X. Wang. *Parameter Efficient Training of Deep Convolutional Neural Networks
@@ -98,10 +102,14 @@ That would be a legitimate negative result.
   largest *dense* gradient magnitude. The update fraction follows cosine decay, and the
   update interval is $\Delta T$. It introduces the Erdős–Rényi-Kernel (ERK) **static,
   non-uniform layer-wise allocation**. Per-layer counts stay fixed during training.
-* Relevance: **to be implemented in Phase 2.** RigL+ERK is the main static-allocation
-  control for ALCB. Implementation note: the dense gradient $X^\top G$ is needed for
-  inactive connections.
-* Verified: no
+* Proceedings of the 37th ICML, pp. 471–481.
+* Relevance: **implemented in Phase 2** (`neuroweave.algorithms.RigL`). RigL+ERK is the main
+  static-allocation control for ALCB. Details checked: k = f_decay(t)·(active count);
+  grow candidates include just-dropped connections; grown weights start at 0; α = 0.3,
+  ΔT = 100, T_end ≈ 3/4 of training. Not stated: momentum handling, rounding of k, ERK
+  normalisation constant.
+* Verified: 2026-12-22, against arXiv v3 HTML (Section 3, Algorithm 1). Appendix details
+  not checked.
 
 ### Kusupati et al., 2020: Soft Threshold Reparameterization (STR)
 * A. Kusupati, V. Ramanujan, R. Somani, M. Wortsman, P. Jain, S. Kakade, A. Farhadi.

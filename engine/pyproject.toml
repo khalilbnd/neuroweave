@@ -78,6 +78,7 @@ select = [
 ]
 ignore = [
   "E501",    # ruff format governs code width; long lines remain only in math docstrings
+  "RUF002",  # Unicode in docstrings is intentional (Erdős–Rényi, math symbols)
   "PLR0913", # numerical APIs legitimately take many keyword arguments
   "PLR2004", # magic values are normal in numerical tests
   "N803",    # allow math-style names such as W
