@@ -93,7 +93,7 @@ jobs:
         working-directory: studio
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -112,7 +112,7 @@ jobs:
         run: |
           uv export --locked --all-groups --no-hashes --no-emit-project -o requirements-audit.txt
           uvx pip-audit -r requirements-audit.txt --strict
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Audit studio dependencies
